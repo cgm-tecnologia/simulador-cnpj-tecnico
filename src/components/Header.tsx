@@ -32,6 +32,9 @@ export function Header() {
           <a href="#simulador" className="transition-colors hover:text-azul-800">
             Simulador
           </a>
+          <a href="#impostos" className="transition-colors hover:text-azul-800">
+            Impostos
+          </a>
           <a href="#contato" className="transition-colors hover:text-azul-800">
             Contato
           </a>

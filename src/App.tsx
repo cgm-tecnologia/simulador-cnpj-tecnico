@@ -4,6 +4,7 @@ import { EligibilityTriage } from './components/EligibilityTriage';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Simulator } from './components/Simulator';
+import { TaxMethodologySection } from './components/TaxMethodologySection';
 import type { ActivityProfileId, MeiLimitPreset } from './config/taxConfig';
 
 export function App() {
@@ -40,6 +41,7 @@ export function App() {
           meiPreset={meiPreset}
           onChangeMeiPreset={setMeiPreset}
         />
+        <TaxMethodologySection />
       </main>
       <Footer />
     </div>
