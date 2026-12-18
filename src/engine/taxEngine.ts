@@ -8,6 +8,8 @@ import {
   type TaxHorizon,
 } from '../config/taxConfig';
 
+export type PfClientType = 'pf' | 'pj';
+
 export interface SimulationInput {
   monthlyRevenue: number;
   activityId: ActivityProfileId;
@@ -17,6 +19,8 @@ export interface SimulationInput {
   issRate: number;
   accountingFeeMonthly: number;
   includeAccountingFee: boolean;
+  /** 'pf' = atende pessoas físicas (INSS 20%); 'pj' = presta serviço a empresas (INSS retido 11%) */
+  pfClientType?: PfClientType;
 }
 
 export interface CostLineItem {
@@ -179,12 +183,18 @@ function buildPfScenario(
   const horizonCfg = TAX_CONFIG.horizons[horizon];
   const livroCaixa = Math.min(Math.max(0, input.livroCaixaMonthly), monthlyRevenue);
 
-  // INSS Autônomo: 20% sobre a renda tributável após Livro Caixa, limitado ao teto
+  const pfClientType: PfClientType = input.pfClientType ?? 'pf';
+  const inssRate =
+    pfClientType === 'pj'
+      ? TAX_CONFIG.inssAutonomoPjRate
+      : TAX_CONFIG.inssAutonomoRate;
+
+  // INSS Autônomo: 20% (atendimento a PF) ou 11% retido (serviço a PJ), limitado ao teto
   const inssBase = Math.min(
     Math.max(0, monthlyRevenue - livroCaixa),
     TAX_CONFIG.inssCeiling,
   );
-  const inss = inssBase * TAX_CONFIG.inssAutonomoRate;
+  const inss = inssBase * inssRate;
 
   // IRPF Carnê-Leão sobre rendimento líquido do Livro Caixa, deduzindo INSS
   const taxableGross = Math.max(0, monthlyRevenue - livroCaixa);
@@ -211,12 +221,17 @@ function buildPfScenario(
               : 'Tabela progressiva 2026 (até 27,5%)',
     },
     {
-      label: 'INSS Autônomo (20%)',
+      label:
+        pfClientType === 'pj'
+          ? 'INSS Autônomo — Retido por PJ (11%)'
+          : 'INSS Autônomo — Clientes PF (20%)',
       amount: inss,
       note:
         monthlyRevenue - livroCaixa >= TAX_CONFIG.inssCeiling
           ? `Limitado ao teto previdenciário (R$ ${TAX_CONFIG.inssCeiling.toLocaleString('pt-BR')})`
-          : 'Contribuinte individual (20%)',
+          : pfClientType === 'pj'
+            ? 'Retenção na fonte pela empresa tomadora (11%)'
+            : 'Contribuinte individual — plano normal (20%)',
     },
   ];
 

@@ -115,4 +115,23 @@ describe('runSimulation', () => {
     const issItem = result.pfScenario.items.find((i) => i.label.includes('ISS'));
     expect(issItem?.amount).toBe(0);
   });
+
+  it('aplica retenção de 11% de INSS (teto R$ 932,31) quando autônomo presta serviço para empresas (PJ)', () => {
+    const result = runSimulation({
+      monthlyRevenue: 15000,
+      activityId: 'saude',
+      horizon: '2027',
+      meiPreset: 'projecao_2027',
+      livroCaixaMonthly: 0,
+      issRate: 0,
+      accountingFeeMonthly: 0,
+      includeAccountingFee: false,
+      pfClientType: 'pj',
+    });
+
+    // 11% sobre o teto de R$ 8.475,55 = R$ 932,31
+    expect(result.pfScenario.breakdown.inss).toBeCloseTo(932.31, 2);
+    expect(result.pfScenario.breakdown.cbs).toBeCloseTo(624.0, 2);
+    expect(result.pfScenario.breakdown.ibs).toBeCloseTo(6.0, 2);
+  });
 });

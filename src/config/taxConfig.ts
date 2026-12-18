@@ -53,6 +53,7 @@ export const TAX_CONFIG = {
   minimumWage: 1621.0,
   inssCeiling: 8475.55,
   inssAutonomoRate: 0.2,
+  inssAutonomoPjRate: 0.11,
   inssProLaboreRate: 0.11,
   inssAnexoIVPatronalRate: 0.2,
 

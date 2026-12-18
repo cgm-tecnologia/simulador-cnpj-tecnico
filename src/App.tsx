@@ -9,7 +9,7 @@ import type { ActivityProfileId, MeiLimitPreset } from './config/taxConfig';
 export function App() {
   const [activityId, setActivityId] = useState<ActivityProfileId>('saude');
   const [monthlyRevenue, setMonthlyRevenue] = useState<number>(12000);
-  const [meiPreset, setMeiPreset] = useState<MeiLimitPreset>('vigente');
+  const [meiPreset, setMeiPreset] = useState<MeiLimitPreset>('projecao_2027');
 
   const handleApplyFromTriage = (
     nextActivity: ActivityProfileId,

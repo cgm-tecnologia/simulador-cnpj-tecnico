@@ -16,7 +16,11 @@ import {
   type MeiLimitPreset,
   type TaxHorizon,
 } from '../config/taxConfig';
-import { runSimulation, type ScenarioResult } from '../engine/taxEngine';
+import {
+  runSimulation,
+  type PfClientType,
+  type ScenarioResult,
+} from '../engine/taxEngine';
 import { formatCurrency, formatPercent } from '../utils/format';
 import { ComparisonTable } from './ComparisonTable';
 
@@ -40,6 +44,7 @@ export function Simulator({
   onChangeMeiPreset,
 }: SimulatorProps) {
   const [horizon, setHorizon] = useState<TaxHorizon>('2027');
+  const [pfClientType, setPfClientType] = useState<PfClientType>('pf');
   const [livroCaixaMonthly, setLivroCaixaMonthly] = useState<number>(0);
   const [issRatePercent, setIssRatePercent] = useState<number>(2);
   const [accountingFeeMonthly, setAccountingFeeMonthly] = useState<number>(
@@ -60,6 +65,7 @@ export function Simulator({
         issRate: issRatePercent / 100,
         accountingFeeMonthly,
         includeAccountingFee,
+        pfClientType,
       }),
     [
       monthlyRevenue,
@@ -70,6 +76,7 @@ export function Simulator({
       issRatePercent,
       accountingFeeMonthly,
       includeAccountingFee,
+      pfClientType,
     ],
   );
 
@@ -281,6 +288,39 @@ export function Simulator({
 
               {(showAdvanced || livroCaixaMonthly > 0) && (
                 <div className="mt-4 space-y-4">
+                  <div>
+                    <span className="rotulo block text-cinza-800">
+                      INSS na Pessoa Física (tipo de tomador)
+                    </span>
+                    <div className="mt-1.5 grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setPfClientType('pf')}
+                        className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                          pfClientType === 'pf'
+                            ? 'border-azul-600 bg-azul-600 text-cinza-0'
+                            : 'border-cinza-200 bg-cinza-0 text-cinza-700 hover:bg-azul-0'
+                        }`}
+                      >
+                        Clientes PF (20%)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPfClientType('pj')}
+                        className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
+                          pfClientType === 'pj'
+                            ? 'border-azul-600 bg-azul-600 text-cinza-0'
+                            : 'border-cinza-200 bg-cinza-0 text-cinza-700 hover:bg-azul-0'
+                        }`}
+                      >
+                        Empresas PJ (11%)
+                      </button>
+                    </div>
+                    <p className="legenda mt-1 text-cinza-600">
+                      Atendendo pessoas físicas, o autônomo recolhe 20% (teto R$ 1.695,11). Prestando para empresas/clínicas, há retenção de 11% (teto R$ 932,31).
+                    </p>
+                  </div>
+
                   <div>
                     <label
                       htmlFor="sim-livro-caixa"
