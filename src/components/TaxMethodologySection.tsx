@@ -151,7 +151,7 @@ export function TaxMethodologySection() {
           <div className="mt-5 grid gap-5 lg:grid-cols-2">
             {/* IRPF */}
             <article className="rounded-2xl border border-cinza-150 bg-cinza-0 p-6 print-break-inside-avoid">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-display text-base font-bold text-cinza-900">
                     IRPF Mensal (Carnê-Leão)
@@ -160,7 +160,7 @@ export function TaxMethodologySection() {
                     Lei nº 15.270/2025 · Tabela progressiva 2026
                   </p>
                 </div>
-                <span className="rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
                   0% a 27,5%
                 </span>
               </div>
@@ -254,7 +254,7 @@ export function TaxMethodologySection() {
 
             {/* INSS Autônomo */}
             <article className="rounded-2xl border border-cinza-150 bg-cinza-0 p-6 print-break-inside-avoid">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-display text-base font-bold text-cinza-900">
                     INSS Autônomo (Contribuinte Individual)
@@ -263,7 +263,7 @@ export function TaxMethodologySection() {
                     Previdência Social obrigatória no CPF
                   </p>
                 </div>
-                <span className="rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
                   11% ou 20%
                 </span>
               </div>
@@ -299,7 +299,7 @@ export function TaxMethodologySection() {
 
             {/* ISS Autônomo */}
             <article className="rounded-2xl border border-cinza-150 bg-cinza-0 p-6 print-break-inside-avoid">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-display text-base font-bold text-cinza-900">
                     ISS Autônomo (Imposto Municipal)
@@ -308,7 +308,7 @@ export function TaxMethodologySection() {
                     Imposto Sobre Serviços · Apenas transição 2027
                   </p>
                 </div>
-                <span className="rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
                   2% a 5%
                 </span>
               </div>
@@ -335,7 +335,7 @@ export function TaxMethodologySection() {
 
             {/* CBS e IBS */}
             <article className="rounded-2xl border border-cinza-150 bg-cinza-0 p-6 print-break-inside-avoid">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-display text-base font-bold text-cinza-900">
                     CBS e IBS (IVA Dual — Reforma Tributária)
@@ -344,7 +344,7 @@ export function TaxMethodologySection() {
                     LC nº 214/2025 · Somente no PF + CNPJ Técnico
                   </p>
                 </div>
-                <span className="rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
                   10,5% ou 26,5%
                 </span>
               </div>
@@ -419,7 +419,7 @@ export function TaxMethodologySection() {
           <div className="mt-5 grid gap-5 lg:grid-cols-2">
             {/* DAS-MEI */}
             <article className="rounded-2xl border border-cinza-150 bg-cinza-0 p-6 print-break-inside-avoid">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-display text-base font-bold text-cinza-900">
                     DAS-MEI Mensal (Guia Fixa)
@@ -428,7 +428,7 @@ export function TaxMethodologySection() {
                     Microempreendedor Individual · Valor fixo independente do faturamento
                   </p>
                 </div>
-                <span className="rounded-full bg-verde-50 px-2.5 py-1 text-xs font-semibold text-verde-700">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-verde-50 px-2.5 py-1 text-xs font-semibold text-verde-700">
                   Fixo mensal
                 </span>
               </div>
@@ -464,7 +464,7 @@ export function TaxMethodologySection() {
 
             {/* DAS Simples Nacional + Fator R */}
             <article className="rounded-2xl border border-cinza-150 bg-cinza-0 p-6 print-break-inside-avoid">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-display text-base font-bold text-cinza-900">
                     DAS Simples Nacional + Otimização Fator R
@@ -473,7 +473,7 @@ export function TaxMethodologySection() {
                     LC nº 123/2006 · Alíquota efetiva progressiva por Anexo
                   </p>
                 </div>
-                <span className="rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
                   Anexos I, III, IV e V
                 </span>
               </div>
@@ -564,7 +564,7 @@ export function TaxMethodologySection() {
 
             {/* Encargos sobre Pró-labore */}
             <article className="rounded-2xl border border-cinza-150 bg-cinza-0 p-6 print-break-inside-avoid">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-display text-base font-bold text-cinza-900">
                     Encargos sobre Pró-labore (INSS, CPP e IRPF)
@@ -573,7 +573,7 @@ export function TaxMethodologySection() {
                     Remuneração obrigatória do sócio-administrador no Simples
                   </p>
                 </div>
-                <span className="rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-azul-50 px-2.5 py-1 text-xs font-semibold text-azul-800">
                   11% (+20% Anexo IV)
                 </span>
               </div>
@@ -602,7 +602,7 @@ export function TaxMethodologySection() {
 
             {/* Honorário Contábil */}
             <article className="rounded-2xl border border-cinza-150 bg-cinza-0 p-6 print-break-inside-avoid">
-              <div className="flex items-start justify-between gap-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h4 className="font-display text-base font-bold text-cinza-900">
                     Honorário Contábil Mensal (Tarifa Operacional)
@@ -611,7 +611,7 @@ export function TaxMethodologySection() {
                     Único custo não tributário considerado na comparação
                   </p>
                 </div>
-                <span className="rounded-full bg-amarelo-50 px-2.5 py-1 text-xs font-semibold text-amarelo-700">
+                <span className="shrink-0 whitespace-nowrap rounded-full bg-amarelo-50 px-2.5 py-1 text-xs font-semibold text-amarelo-700">
                   Editável / Opcional
                 </span>
               </div>
