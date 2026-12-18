@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tipografia CGM — Guia de marca 05 */
+  --font-display: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Azul da marca — Guia de marca 04 */
+  --color-azul-0: #F7F9FD;
+  --color-azul-50: #EEF3FB;
+  --color-azul-100: #E1E9F7;
+  --color-azul-150: #CEDCF2;
+  --color-azul-200: #B6CAEE;
+  --color-azul-300: #86A6E0;
+  --color-azul-400: #5480CF;
+  --color-azul-500: #2F5FBF;
+  --color-azul-600: #1F4AA3;
+  --color-azul-700: #183D88;
+  --color-azul-800: #11326B;
+  --color-azul-900: #071736;
+
+  /* Neutros — Guia de marca 04 */
+  --color-cinza-0: #FFFFFF;
+  --color-cinza-50: #F8F9FB;
+  --color-cinza-100: #F1F3F7;
+  --color-cinza-150: #E6E9EF;
+  --color-cinza-200: #D7DCE4;
+  --color-cinza-300: #B8C0CC;
+  --color-cinza-400: #8F99A8;
+  --color-cinza-500: #6B7585;
+  --color-cinza-600: #525B6A;
+  --color-cinza-700: #3D4553;
+  --color-cinza-800: #282E3A;
+  --color-cinza-900: #161A23;
+
+  /* Cores de aviso — apenas sucesso, erro e atenção */
+  --color-verde-50: #EAF6EF;
+  --color-verde-500: #1E8A4C;
+  --color-verde-700: #146236;
+
+  --color-vermelho-50: #FDECEC;
+  --color-vermelho-500: #D33B3B;
+  --color-vermelho-700: #9E2424;
+
+  --color-amarelo-50: #FFF5DF;
+  --color-amarelo-500: #E0A100;
+  --color-amarelo-700: #7A5000;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-cinza-900);
+    background-color: var(--color-cinza-0);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-azul-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Escala tipográfica oficial CGM (Guia 05) */
+.titulo-1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 2rem; /* 32px */
+  line-height: 2.25rem; /* 36px */
+  letter-spacing: -0.02em;
+}
+@media (min-width: 768px) {
+  .titulo-1 {
+    font-size: 2.625rem; /* 42px */
+    line-height: 3rem; /* 48px */
+  }
+}
+@media (min-width: 1024px) {
+  .titulo-1 {
+    font-size: 3.25rem; /* 52px */
+    line-height: 3.5rem; /* 56px */
+  }
+}
+
+.titulo-2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.625rem; /* 26px */
+  line-height: 2rem; /* 32px */
+  letter-spacing: -0.015em;
+}
+@media (min-width: 1024px) {
+  .titulo-2 {
+    font-size: 2.25rem; /* 36px */
+    line-height: 2.75rem; /* 44px */
+  }
+}
+
+.titulo-3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem; /* 20px */
+  line-height: 1.75rem; /* 28px */
+  letter-spacing: -0.01em;
+}
+
+.numero {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.75rem; /* 28px */
+  line-height: 2rem; /* 32px */
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.num-tabular {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.texto-grande {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1.125rem; /* 18px */
+  line-height: 1.75rem; /* 28px */
+}
+
+.texto {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+}
+
+.botao {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1rem; /* 16px */
+  line-height: 1.5rem; /* 24px */
+}
+
+.rotulo {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+}
+
+.texto-pequeno {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+}
+
+.legenda {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.8125rem; /* 13px */
+  line-height: 1.25rem; /* 20px */
+}
+
+/* Range input limpo na cor da marca */
+input[type='range'].cgm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-azul-150);
+}
+input[type='range'].cgm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-azul-600);
+  border: 2px solid var(--color-cinza-0);
+  box-shadow: 0 1px 3px rgba(17, 50, 107, 0.25);
+  cursor: pointer;
+}
+input[type='range'].cgm-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--color-azul-600);
+  border: 2px solid var(--color-cinza-0);
+  box-shadow: 0 1px 3px rgba(17, 50, 107, 0.25);
+  cursor: pointer;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #161A23 !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}
