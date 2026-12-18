@@ -94,7 +94,7 @@ export function Simulator({
   };
 
   return (
-    <section id="simulador" className="bg-cinza-0 py-16 sm:py-20">
+    <section id="simulador" className="scroll-mt-20 bg-cinza-0 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-[62ch]">
@@ -118,7 +118,7 @@ export function Simulator({
 
         <div className="mt-10 grid gap-8 lg:grid-cols-12">
           {/* Painel de Inputs */}
-          <div className="space-y-6 rounded-2xl border border-cinza-150 bg-cinza-50 p-6 lg:col-span-5 lg:self-start print-break-inside-avoid">
+          <div className="min-w-0 space-y-6 rounded-2xl border border-cinza-150 bg-cinza-50 p-6 lg:col-span-5 lg:self-start print-break-inside-avoid">
             {/* Atividade */}
             <div>
               <label
@@ -193,6 +193,7 @@ export function Simulator({
                   <button
                     key={val}
                     type="button"
+                    aria-pressed={monthlyRevenue === val}
                     onClick={() => onChangeMonthlyRevenue(val)}
                     className={`rounded-lg border px-2.5 py-1 num-tabular text-xs font-bold transition-colors ${
                       monthlyRevenue === val
@@ -218,6 +219,7 @@ export function Simulator({
                     <button
                       key={h}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => setHorizon(h)}
                       className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                         active
@@ -247,6 +249,7 @@ export function Simulator({
                     <button
                       key={presetKey}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => onChangeMeiPreset(presetKey)}
                       className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                         active
@@ -272,6 +275,7 @@ export function Simulator({
             <div className="border-t border-cinza-200 pt-4">
               <button
                 type="button"
+                aria-expanded={showAdvanced || livroCaixaMonthly > 0}
                 onClick={() => setShowAdvanced((v) => !v)}
                 className="flex w-full items-center justify-between text-sm font-semibold text-azul-800 hover:text-azul-900 no-print"
               >
@@ -295,6 +299,7 @@ export function Simulator({
                     <div className="mt-1.5 grid grid-cols-2 gap-2">
                       <button
                         type="button"
+                        aria-pressed={pfClientType === 'pf'}
                         onClick={() => setPfClientType('pf')}
                         className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                           pfClientType === 'pf'
@@ -306,6 +311,7 @@ export function Simulator({
                       </button>
                       <button
                         type="button"
+                        aria-pressed={pfClientType === 'pj'}
                         onClick={() => setPfClientType('pj')}
                         className={`rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
                           pfClientType === 'pj'
@@ -406,7 +412,7 @@ export function Simulator({
           </div>
 
           {/* Tabela comparativa ao lado dos controles */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <ComparisonTable result={result} />
           </div>
         </div>
@@ -434,7 +440,7 @@ export function Simulator({
             <div className="mt-7 grid gap-4 sm:grid-cols-3">
               <div className="rounded-xl border border-azul-700 bg-azul-900/40 p-5">
                 <p className="legenda text-azul-200">
-                  Custo mensal ({result.bestScenario.title.split(' ')[0]})
+                  Custo mensal ({result.bestScenario.shortTitle})
                 </p>
                 <p className="numero mt-1.5 text-cinza-0">
                   {formatCurrency(result.bestScenario.monthlyTotal)}
@@ -496,9 +502,22 @@ export function Simulator({
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-azul-600" />
                 <div>
                   <p className="legenda text-cinza-600">Telefone e WhatsApp</p>
-                  <p className="mt-0.5 num-tabular text-base font-bold text-azul-900">
-                    {officeConfig.phoneDisplay}
-                  </p>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a
+                      href={`tel:+${officeConfig.whatsappNumber}`}
+                      className="num-tabular text-base font-bold text-azul-900 underline-offset-2 hover:text-azul-700 hover:underline"
+                    >
+                      {officeConfig.phoneDisplay}
+                    </a>
+                    <a
+                      href={`https://wa.me/${officeConfig.whatsappNumber}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-azul-600 underline-offset-2 hover:text-azul-800 hover:underline no-print"
+                    >
+                      Abrir no WhatsApp
+                    </a>
+                  </div>
                 </div>
               </div>
               <div className="flex items-start gap-3 rounded-xl border border-azul-150 bg-cinza-0 p-4">
@@ -606,6 +625,7 @@ function ScenarioCard({
       <div className="mt-5 border-t border-cinza-100 pt-3.5">
         <button
           type="button"
+          aria-expanded={expanded}
           onClick={onToggle}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-azul-600 transition-colors hover:text-azul-800 no-print"
         >

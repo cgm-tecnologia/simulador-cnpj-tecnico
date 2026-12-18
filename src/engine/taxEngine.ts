@@ -44,6 +44,7 @@ export interface ScenarioBreakdown {
 export interface ScenarioResult {
   id: ScenarioId;
   title: string;
+  shortTitle: string;
   subtitle: string;
   eligible: boolean;
   ineligibleReason?: string;
@@ -278,6 +279,7 @@ function buildPfScenario(
   return {
     id: isNano ? 'nano' : 'pf_cnpj_tecnico',
     title: isNano ? 'Nanoempreendedor (CPF)' : 'Pessoa Física + CNPJ Técnico',
+    shortTitle: isNano ? 'Nanoempreendedor' : 'PF + CNPJ Técnico',
     subtitle: isNano
       ? 'Dispensado do CNPJ Técnico e isento de IBS/CBS'
       : 'Atuação no CPF com recolhimento de IBS/CBS',
@@ -345,6 +347,7 @@ function buildMeiScenario(
   return {
     id: 'mei',
     title: 'MEI (Microempreendedor Individual)',
+    shortTitle: 'MEI',
     subtitle: 'Guia fixa mensal e dispensa de IBS/CBS',
     eligible,
     ineligibleReason,
@@ -506,6 +509,7 @@ function buildSimplesScenario(
   return {
     id: 'simples',
     title: 'Simples Nacional (Abrir CNPJ)',
+    shortTitle: 'Simples Nacional',
     subtitle: chosen.isFatorROptimized
       ? 'Anexo III otimizado via Fator R (28%)'
       : `Anexo ${chosen.anexoUsed} — Tributação unificada`,
@@ -581,7 +585,12 @@ export function runSimulation(input: SimulationInput): SimulationResult {
   let recommendationHeadline = '';
   let recommendationSummary = '';
 
-  if (bestScenario.id === 'mei') {
+  if (!simplesScenario.eligible) {
+    recommendationHeadline =
+      'Faturamento excede o teto do Simples Nacional (avaliar Lucro Presumido ou Real)';
+    recommendationSummary =
+      'Com receita anual acima de R$ 4,8 milhões, a empresa não pode optar pelo Simples Nacional. Nessa faixa, manter a operação na Pessoa Física tende a ser muito onerosa — vale estruturar um planejamento em Lucro Presumido ou Lucro Real com nossa equipe.';
+  } else if (bestScenario.id === 'mei') {
     recommendationHeadline = 'Abrir um MEI é o caminho mais econômico neste momento';
     recommendationSummary =
       'Sua atividade e seu faturamento se enquadram no MEI, garantindo guia mensal fixa reduzida e dispensa da cobrança padrão de IBS/CBS do CNPJ Técnico.';

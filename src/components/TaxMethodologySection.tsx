@@ -92,7 +92,7 @@ export function TaxMethodologySection() {
   return (
     <section
       id="impostos"
-      className="border-t border-cinza-150 bg-cinza-50 py-16 sm:py-20"
+      className="scroll-mt-20 border-t border-cinza-150 bg-cinza-50 py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Cabeçalho da seção */}
@@ -200,6 +200,7 @@ export function TaxMethodologySection() {
 
               <button
                 type="button"
+                aria-expanded={showIrpfTable}
                 onClick={() => setShowIrpfTable((v) => !v)}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-azul-700 hover:text-azul-900 no-print"
               >
@@ -497,6 +498,7 @@ export function TaxMethodologySection() {
 
               <button
                 type="button"
+                aria-expanded={showSimplesTable}
                 onClick={() => setShowSimplesTable((v) => !v)}
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-azul-700 hover:text-azul-900 no-print"
               >
@@ -518,6 +520,7 @@ export function TaxMethodologySection() {
                       <button
                         key={key}
                         type="button"
+                        aria-pressed={selectedAnexo === key}
                         onClick={() => setSelectedAnexo(key)}
                         className={`rounded-md px-2.5 py-1 text-xs font-semibold transition-colors ${
                           selectedAnexo === key

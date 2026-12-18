@@ -86,7 +86,7 @@ export function EducationalGuide() {
       </section>
 
       {/* Guia Educativo — Fundo branco amplo (50% branco/neutros claros) */}
-      <section id="guia" className="bg-cinza-0 py-16 sm:py-20">
+      <section id="guia" className="scroll-mt-20 bg-cinza-0 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">

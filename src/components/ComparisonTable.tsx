@@ -21,7 +21,7 @@ export function ComparisonTable({ result }: ComparisonTableProps) {
   const pjWins = pjTotal <= pfTotal;
 
   const pfRateOnBilling =
-    pfBillingWithIbsCbs > 0 ? pfTotal / pfBillingWithIbsCbs : 0;
+    input.monthlyRevenue > 0 ? pfTotal / input.monthlyRevenue : 0;
   const pjRateOnBilling =
     input.monthlyRevenue > 0 ? pjTotal / input.monthlyRevenue : 0;
 
@@ -38,7 +38,12 @@ export function ComparisonTable({ result }: ComparisonTableProps) {
                 CPF + CNPJ Técnico
               </th>
               <th className="bg-azul-800 px-5 py-4 text-right rotulo font-semibold text-cinza-0">
-                Empresa (Simples)
+                <span>Empresa (Simples)</span>
+                {!simplesScenario.eligible && (
+                  <span className="mt-0.5 block text-[11px] font-normal text-azul-200">
+                    Acima do teto R$ 4,8M (ref.)
+                  </span>
+                )}
               </th>
             </tr>
           </thead>
@@ -184,21 +189,21 @@ export function ComparisonTable({ result }: ComparisonTableProps) {
             {/* % do faturamento */}
             <tr className="border-t border-cinza-150">
               <td className="bg-cinza-0 px-5 py-3.5 font-semibold text-cinza-900">
-                % do faturamento
+                % do faturamento bruto
               </td>
               <td
                 className={`bg-cinza-0 px-5 py-3.5 text-right num-tabular text-base font-bold ${
                   pjWins ? 'text-vermelho-500' : 'text-verde-500'
                 }`}
               >
-                {formatPercent(pfRateOnBilling, 0)}
+                {formatPercent(pfRateOnBilling, 1)}
               </td>
               <td
                 className={`bg-azul-50 px-5 py-3.5 text-right num-tabular text-base font-bold ${
                   pjWins ? 'text-verde-500' : 'text-vermelho-500'
                 }`}
               >
-                {formatPercent(pjRateOnBilling, 0)}
+                {formatPercent(pjRateOnBilling, 1)}
               </td>
             </tr>
           </tbody>

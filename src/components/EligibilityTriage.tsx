@@ -159,7 +159,7 @@ export function EligibilityTriage({
   const verdict = getVerdict();
 
   return (
-    <section id="triagem" className="border-y border-azul-100 bg-azul-0 py-16 sm:py-20">
+    <section id="triagem" className="scroll-mt-20 border-y border-azul-100 bg-azul-0 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="max-w-[62ch]">
           <h2 className="titulo-2 text-azul-800">
@@ -180,6 +180,7 @@ export function EligibilityTriage({
               <div className="mt-2.5 grid grid-cols-2 gap-3">
                 <button
                   type="button"
+                  aria-pressed={!hasCnpjAlready}
                   onClick={() => setHasCnpjAlready(false)}
                   className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
                     !hasCnpjAlready
@@ -191,6 +192,7 @@ export function EligibilityTriage({
                 </button>
                 <button
                   type="button"
+                  aria-pressed={hasCnpjAlready}
                   onClick={() => setHasCnpjAlready(true)}
                   className={`rounded-lg border px-4 py-2.5 text-sm font-semibold transition-colors ${
                     hasCnpjAlready
@@ -216,6 +218,7 @@ export function EligibilityTriage({
                         <button
                           key={item.id}
                           type="button"
+                          aria-pressed={active}
                           onClick={() => setCategory(item.id)}
                           className={`rounded-xl border p-3.5 text-left transition-colors ${
                             active
@@ -271,14 +274,17 @@ export function EligibilityTriage({
                         type="number"
                         min={1}
                         max={100}
+                        step={1}
                         value={rentalPropertiesCount}
                         onChange={(e) =>
-                          setRentalPropertiesCount(Math.max(1, Number(e.target.value)))
+                          setRentalPropertiesCount(
+                            Math.max(1, Math.floor(Number(e.target.value) || 1)),
+                          )
                         }
                         className="mt-2 w-full rounded-lg border border-cinza-200 bg-cinza-0 px-3.5 py-2.5 num-tabular text-base font-bold text-cinza-900 focus:border-azul-600 focus:outline-none"
                       />
                       <p className="legenda mt-1.5 text-cinza-600">
-                        Critério LC 214/2025: mais de 3 imóveis e R$ 240 mil/ano.
+                        Critério LC 214/2025: mais de 3 imóveis e R$ 240 mil/ano, ou receita acima de R$ 288 mil/ano.
                       </p>
                     </div>
                   )}

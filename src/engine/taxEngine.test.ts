@@ -134,4 +134,21 @@ describe('runSimulation', () => {
     expect(result.pfScenario.breakdown.cbs).toBeCloseTo(624.0, 2);
     expect(result.pfScenario.breakdown.ibs).toBeCloseTo(6.0, 2);
   });
+
+  it('orienta Lucro Presumido ou Real quando o faturamento anual excede R$ 4,8 milhões', () => {
+    const result = runSimulation({
+      monthlyRevenue: 450000,
+      activityId: 'servicos_gerais',
+      horizon: '2027',
+      meiPreset: 'vigente',
+      livroCaixaMonthly: 0,
+      issRate: 0.02,
+      accountingFeeMonthly: 350,
+      includeAccountingFee: true,
+    });
+
+    expect(result.simplesScenario.eligible).toBe(false);
+    expect(result.recommendationHeadline).toContain('Lucro Presumido');
+    expect(result.pfScenario.shortTitle).toBe('PF + CNPJ Técnico');
+  });
 });

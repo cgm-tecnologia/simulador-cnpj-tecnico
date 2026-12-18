@@ -3,7 +3,7 @@ import { officeConfig } from '../config/officeConfig';
 
 export function Footer() {
   return (
-    <footer id="contato" className="border-t border-cinza-150 bg-cinza-50 text-cinza-700">
+    <footer id="contato" className="scroll-mt-20 border-t border-cinza-150 bg-cinza-50 text-cinza-700">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-8 md:grid-cols-2">
           <div>
@@ -31,11 +31,21 @@ export function Footer() {
             </p>
             <div className="flex items-start gap-2.5">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-azul-600" />
-              <div>
-                <span className="num-tabular font-bold text-azul-900">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <a
+                  href={`tel:+${officeConfig.whatsappNumber}`}
+                  className="num-tabular font-bold text-azul-900 underline-offset-2 hover:text-azul-700 hover:underline"
+                >
                   {officeConfig.phoneDisplay}
-                </span>
-                <span className="ml-2 legenda text-cinza-600">(Telefone e WhatsApp)</span>
+                </a>
+                <a
+                  href={`https://wa.me/${officeConfig.whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="legenda font-semibold text-azul-600 underline-offset-2 hover:text-azul-800 hover:underline no-print"
+                >
+                  WhatsApp
+                </a>
               </div>
             </div>
             <div className="flex items-start gap-2.5">
