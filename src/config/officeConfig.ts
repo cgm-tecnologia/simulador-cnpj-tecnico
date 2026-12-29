@@ -17,13 +17,19 @@ export const officeConfig = {
   crc: 'CRC-PE',
 
   /** Telefone / WhatsApp formatado para exibição */
-  phoneDisplay: '(87) 00000-0000',
+  phoneDisplay: '(87) 99959-1705',
 
   /** Número somente dígitos com DDI (55) para link direto de WhatsApp (opcional) */
-  whatsappNumber: '5587000000000',
+  whatsappNumber: '5587999591705',
+
+  /** Perfil do Instagram para exibição */
+  instagramHandle: '@cgmcontabilidadest',
+
+  /** URL completa do Instagram do escritório */
+  instagramUrl: 'https://www.instagram.com/cgmcontabilidadest/',
 
   /** Endereço completo do escritório */
-  address: 'Preencha aqui o endereço do escritório — Serra Talhada/PE',
+  address: 'Rua Enock Ignácio de Oliveira, 736 - Nossa Sra. da Penha, Serra Talhada - PE, 56903-400',
 
   /** Horário de atendimento */
   businessHours: 'Segunda a Sexta, das 08h00 às 18h00',

@@ -3,7 +3,9 @@ import {
   ChevronDown,
   ChevronUp,
   Info,
+  Instagram,
   MapPin,
+  MessageCircle,
   Phone,
   Printer,
   SlidersHorizontal,
@@ -497,7 +499,7 @@ export function Simulator({
               <strong className="font-semibold text-azul-900">{officeConfig.name}</strong>{' '}
               para uma análise personalizada considerando sua atividade, CNAE e despesas reais.
             </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <div className="flex items-start gap-3 rounded-xl border border-azul-150 bg-cinza-0 p-4">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-azul-600" />
                 <div>
@@ -513,14 +515,31 @@ export function Simulator({
                       href={`https://wa.me/${officeConfig.whatsappNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-semibold text-azul-600 underline-offset-2 hover:text-azul-800 hover:underline no-print"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-azul-600 underline-offset-2 hover:text-azul-800 hover:underline no-print"
                     >
+                      <MessageCircle className="h-3.5 w-3.5" />
                       Abrir no WhatsApp
                     </a>
                   </div>
                 </div>
               </div>
-              <div className="flex items-start gap-3 rounded-xl border border-azul-150 bg-cinza-0 p-4">
+              {officeConfig.instagramUrl && (
+                <div className="flex items-start gap-3 rounded-xl border border-azul-150 bg-cinza-0 p-4">
+                  <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-azul-600" />
+                  <div>
+                    <p className="legenda text-cinza-600">Instagram</p>
+                    <a
+                      href={officeConfig.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="texto-pequeno mt-0.5 inline-block font-semibold text-azul-900 underline-offset-2 hover:text-azul-700 hover:underline"
+                    >
+                      {officeConfig.instagramHandle}
+                    </a>
+                  </div>
+                </div>
+              )}
+              <div className="flex items-start gap-3 rounded-xl border border-azul-150 bg-cinza-0 p-4 sm:col-span-2 lg:col-span-1">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-azul-600" />
                 <div>
                   <p className="legenda text-cinza-600">Endereço</p>

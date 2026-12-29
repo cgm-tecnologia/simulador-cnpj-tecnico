@@ -1,4 +1,4 @@
-import { Clock, MapPin, Phone } from 'lucide-react';
+import { Clock, Instagram, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { officeConfig } from '../config/officeConfig';
 
 export function Footer() {
@@ -42,12 +42,26 @@ export function Footer() {
                   href={`https://wa.me/${officeConfig.whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="legenda font-semibold text-azul-600 underline-offset-2 hover:text-azul-800 hover:underline no-print"
+                  className="legenda inline-flex items-center gap-1 font-semibold text-azul-600 underline-offset-2 hover:text-azul-800 hover:underline no-print"
                 >
+                  <MessageCircle className="h-3.5 w-3.5" />
                   WhatsApp
                 </a>
               </div>
             </div>
+            {officeConfig.instagramUrl && (
+              <div className="flex items-start gap-2.5">
+                <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-azul-600" />
+                <a
+                  href={officeConfig.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-azul-900 underline-offset-2 hover:text-azul-700 hover:underline"
+                >
+                  {officeConfig.instagramHandle}
+                </a>
+              </div>
+            )}
             <div className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-azul-600" />
               <span className="text-cinza-700">{officeConfig.address}</span>
